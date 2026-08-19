@@ -11,106 +11,39 @@
             background-color: #f4f4f4;
         }
         header {
-            background-color: #222;
+            background-color: #111;
             color: #fff;
-            padding: 20px;
+            padding: 25px;
             text-align: center;
         }
         nav {
-            background-color: #444;
-            padding: 10px;
+            background-color: #333;
+            padding: 12px;
             text-align: center;
         }
         nav a {
             color: #fff;
-            margin: 0 15px;
+            margin: 0 18px;
             text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #ffcc00;
         }
         .container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            padding: 20px;
+            padding: 25px;
         }
         .produto {
             background-color: #fff;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 10px;
             margin: 15px;
-            width: 250px;
+            width: 280px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
         }
-        .produto img {
-            width: 100%;
-            border-bottom: 1px solid #ddd;
-        }
-        .produto h3 {
-            margin: 10px 0;
-        }
-        .produto p {
-            color: #555;
-        }
-        .produto button {
-            background-color: #28a745;
-            color: #fff;
-            border: none;
-            padding: 10px;
-            margin: 10px 0;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-        .produto button:hover {
-            background-color: #218838;
-        }
-        footer {
-            background-color: #222;
-            color: #fff;
-            text-align: center;
-            padding: 15px;
-            margin-top: 20px;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Loja Virtual de Chuteiras</h1>
-        <p>Futsal e Campo - Nike, Adidas, Umbro e mais!</p>
-    </header>
-    <nav>
-        <a href="#">Início</a>
-        <a href="#">Futsal</a>
-        <a href="#">Campo</a>
-        <a href="#">Contato</a>
-    </nav>
-    <div class="container">
-        <div class="produto">
-            <img src="nike_futsal.jpg" alt="Chuteira Nike Futsal">
-            <h3>Nike Futsal</h3>
-            <p>R$ 299,90</p>
-            <button>Comprar</button>
-        </div>
-        <div class="produto">
-            <img src="adidas_campo.jpg" alt="Chuteira Adidas Campo">
-            <h3>Adidas Campo</h3>
-            <p>R$ 349,90</p>
-            <button>Comprar</button>
-        </div>
-        <div class="produto">
-            <img src="umbro_futsal.jpg" alt="Chuteira Umbro Futsal">
-            <h3>Umbro Futsal</h3>
-            <p>R$ 259,90</p>
-            <button>Comprar</button>
-        </div>
-        <div class="produto">
-            <img src="nike_campo.jpg" alt="Chuteira Nike Campo">
-            <h3>Nike Campo</h3>
-            <p>R$ 399,90</p>
-            <button>Comprar</button>
-        </div>
-    </div>
-    <footer>
-        <p>&copy; 2026 Loja de Chuteiras - Todos os direitos reservados.</p>
-    </footer>
-</body>
-</html>
+        .produto
