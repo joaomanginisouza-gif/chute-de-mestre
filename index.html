@@ -1,133 +1,138 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja de Chuteiras</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f4f4;
-        }
-        header {
-            background-color: #111;
-            color: #fff;
-            padding: 25px;
-            text-align: center;
-        }
-        nav {
-            background-color: #333;
-            padding: 12px;
-            text-align: center;
-        }
-        nav a {
-            color: #fff;
-            margin: 0 18px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        nav a:hover {
-            color: #ffcc00;
-        }
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 25px;
-        }
-        .produto {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            margin: 15px;
-            width: 280px;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            transition: transform 0.2s ease;
-        }
-        .produto:hover {
-            transform: scale(1.05);
-        }
-        .produto img {
-            width: 100%;
-            border-bottom: 1px solid #ddd;
-            border-radius: 10px 10px 0 0;
-        }
-        .produto h3 {
-            margin: 12px 0;
-        }
-        .produto p {
-            color: #333;
-            font-weight: bold;
-        }
-        .produto button {
-            background-color: #28a745;
-            color: #fff;
-            border: none;
-            padding: 12px;
-            margin: 12px 0;
-            cursor: pointer;
-            border-radius: 6px;
-            font-size: 16px;
-            transition: background-color 0.3s ease;
-        }
-        .produto button:hover {
-            background-color: #218838;
-        }
-        footer {
-            background-color: #111;
-            color: #fff;
-            text-align: center;
-            padding: 18px;
-            margin-top: 30px;
-        }
-        @media (max-width: 768px) {
-            .produto {
-                width: 90%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja de Chuteiras</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #111;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background-color: #333;
+      padding: 12px;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #ffcc00;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .produto {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin: 15px;
+      width: 280px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .produto:hover {
+      transform: scale(1.05);
+    }
+    .produto img {
+      width: 100%;
+      border-bottom: 1px solid #ddd;
+      border-radius: 10px 10px 0 0;
+    }
+    .produto h3 {
+      margin: 12px 0;
+    }
+    .produto p {
+      color: #333;
+      font-weight: bold;
+    }
+    .produto button {
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      margin: 12px 0;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    .produto button:hover {
+      background-color: #218838;
+    }
+    footer {
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+    @media (max-width: 768px) {
+      .produto {
+        width: 90%;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Loja Virtual de Chuteiras</h1>
-        <p>Futsal e Campo - Nike, Adidas, Umbro e mais!</p>
-    </header>
-    <nav>
-        <a href="#">Início</a>
-        <a href="#">Futsal</a>
-        <a href="#">Campo</a>
-        <a href="#">Contato</a>
-    </nav>
-    <div class="container">
-        <div class="produto">
-            <img src="https://static.nike.com/a/images/t_PDP_1280_v1/futsal.jpg" alt="Chuteira Nike Futsal">
-            <h3>Nike Futsal Pro</h3>
-            <p>R$ 299,90</p>
-            <button>Comprar</button>
-        </div>
-        <div class="produto">
-            <img src="https://assets.adidas.com/images/campo.jpg" alt="Chuteira Adidas Campo">
-            <h3>Adidas Predator Campo</h3>
-            <p>R$ 349,90</p>
-            <button>Comprar</button>
-        </div>
-        <div class="produto">
-            <img src="https://umbro.scene7.com/is/image/umbro/futsal.jpg" alt="Chuteira Umbro Futsal">
-            <h3>Umbro Sala Futsal</h3>
-            <p>R$ 259,90</p>
-            <button>Comprar</button>
-        </div>
-        <div class="produto">
-            <img src="https://static.nike.com/a/images/campo.jpg" alt="Chuteira Nike Campo">
-            <h3>Nike Mercurial Campo</h3>
-            <p>R$ 399,90</p>
-            <button>Comprar</button>
-        </div>
+  <header>
+    <h1>Loja Virtual de Chuteiras</h1>
+    <p>Futsal e Campo - Nike, Adidas, Umbro e mais!</p>
+  </header>
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Futsal</a>
+    <a href="#">Campo</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="container">
+    <!-- Produto 1 -->
+    <div class="produto">
+      <img src="https://static.nike.com/a/images/t_PDP_1280_v1/futsal.jpg" alt="Chuteira Nike Futsal">
+      <h3>Nike Futsal Pro</h3>
+      <p>R$ 299,90</p>
+      <button>Comprar</button>
     </div>
-    <footer>
-        <p>&copy; 2026 Loja de Chuteiras - Todos os direitos reservados.</p>
-    </footer>
+    <!-- Produto 2 -->
+    <div class="produto">
+      <img src="https://assets.adidas.com/images/campo.jpg" alt="Chuteira Adidas Campo">
+      <h3>Adidas Predator Campo</h3>
+      <p>R$ 349,90</p>
+      <button>Comprar</button>
+    </div>
+    <!-- Produto 3 -->
+    <div class="produto">
+      <img src="https://umbro.scene7.com/is/image/umbro/futsal.jpg" alt="Chuteira Umbro Futsal">
+      <h3>Umbro Sala Futsal</h3>
+      <p>R$ 259,90</p>
+      <button>Comprar</button>
+    </div>
+    <!-- Produto 4 -->
+    <div class="produto">
+      <img src="https://static.nike.com/a/images/campo.jpg" alt="Chuteira Nike Campo">
+      <h3>Nike Mercurial Campo</h3>
+      <p>R$ 399,90</p>
+      <button>Comprar</button>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2026 Loja de Chuteiras - Todos os direitos reservados.</p>
+  </footer>
 </body>
 </html>
+
