@@ -3,82 +3,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artilheiro's Boot - Loja de Chuteiras</title>
+    <title>Elite Boots | A Loja do Jogador</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f4f4; color: #333; }
-        header { background-color: #111; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; }
-        .logo { font-size: 24px; font-weight: bold; color: #00ff66; }
-        nav a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 14px; }
-        nav a:hover { color: #00ff66; }
-        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://unsplash.com') no-repeat center center/cover; height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 0 20px; }
-        .hero h1 { font-size: 36px; margin-bottom: 10px; color: #fff; }
-        .hero h1 span { color: #00ff66; }
-        .hero p { font-size: 16px; margin-bottom: 20px; }
-        .btn { background-color: #00ff66; color: #111; padding: 10px 25px; text-decoration: none; font-weight: bold; border-radius: 4px; }
-        .btn:hover { background-color: #00cc52; }
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-        .section-title { font-size: 24px; margin-bottom: 20px; border-left: 4px solid #00ff66; padding-left: 10px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .card { background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); padding: 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
-        .card img { max-width: 100%; height: 180px; object-fit: contain; margin-bottom: 15px; }
-        .card h3 { font-size: 18px; margin-bottom: 8px; }
-        .card p.price { color: #009933; font-size: 20px; font-weight: bold; margin-bottom: 15px; }
-        footer { background-color: #111; color: #aaa; text-align: center; padding: 20px; margin-top: 40px; font-size: 13px; }
+        :root {
+            --primary: #00ff66;
+            --primary-dark: #00cc52;
+            --dark: #0d0d0d;
+            --light-bg: #16161a;
+            --card-bg: #242629;
+            --text-main: #fffffe;
+            --text-support: #94a1b2;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        body { 
+            background-color: var(--light-bg); 
+            color: var(--text-main); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background-color: var(--dark); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 8%; 
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo { 
+            font-size: 26px; 
+            font-weight: 800; 
+            color: var(--primary); 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a { 
+            color: var(--text-main); 
+            text-decoration: none; 
+            margin-left: 25px; 
+            font-size: 15px; 
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover { 
+            color: var(--primary); 
+        }
+
+        .hero { 
+            background: linear-gradient(135px, rgba(13,13,13,0.95) 40%, rgba(22,22,26,0.6)), url('https://unsplash.com') no-repeat center center/cover; 
+            height: 450px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: flex-start; 
+            padding: 0 8%; 
+        }
+
+        .hero h1 { 
+            font-size: 48px; 
+            line-height: 1.2;
+            margin-bottom: 15px; 
+            max-width: 600px;
+        }
+
+        .hero h1 span { 
+            color: var(--primary); 
+        }
+
+        .hero p { 
+            font-size: 18px; 
+            margin-bottom: 30px; 
+            color: var(--text-support);
+            max-width: 500px;
+        }
+
+        .btn { 
+            background-color: var(--primary); 
+            color: var(--dark); 
+            padding: 12px 30px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            border-radius: 6px; 
+            transition: 0.3s;
+            display: inline-block;
+            text-transform: uppercase;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { 
+            background-color: var(--primary-dark); 
+            transform: translateY(-2px);
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 60px auto; 
+            padding: 0 20px; 
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--text-support);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .section-title { 
+            font-size: 28px; 
+            margin-bottom: 30px; 
+            border-left: 5px solid var(--primary); 
+            padding-left: 15px; 
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 12px; 
+            overflow: hidden; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,255,102,0.1);
+        }
+
+        .img-container {
+            background: #1e2022;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 20px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card img { 
+            max-width: 100%; 
+            max-height: 100%;
+            object-fit: contain; 
+            transition: 0.5s;
+        }
+
+        .card:hover img {
+            transform: scale(1.08) rotate(-5px);
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.1);
+            color: var(--primary);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            align-self: flex-start;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .card h3 { 
+            font-size: 19px; 
+            margin-bottom: 10px; 
+            font-weight: 600;
+        }
+
+        .card p.price { 
+            color: var(--primary); 
+            font-size: 22px; 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+        }
+
+        footer { 
+            background-color: var(--dark); 
+            color: var(--text-support); 
+            text-align: center; 
+            padding: 30px; 
+            margin-top: 60px; 
+            font-size: 14px; 
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            nav a { margin: 0 10px; }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">⚽ ARTILHEIRO'S</div>
+        <div class="logo">⚡ Elite Boots</div>
         <nav>
-            <a href="#">Início</a>
-            <a href="#">Campo</a>
-            <a href="#">Society</a>
-            <a href="#">Futsal</a>
-            <a href="#">Contato</a>
+            <a href="#vitrine">Modelos</a>
+            <a href="#">Lançamentos</a>
+            <a href="#">Sobre Nós</a>
+            <a href="#">Suporte</a>
         </nav>
     </header>
 
     <div class="hero">
-        <h1>Vista a sua <span>Performance</span></h1>
-        <p>As melhores marcas de chuteiras com os menores preços do mercado.</p>
-        <a href="#produtos" class="btn">Ver Ofertas</a>
+        <h1>Domine o Jogo com a <span>Chuteira Certa</span></h1>
+        <p>Alta performance, tração máxima e os melhores designs do futebol mundial.</p>
+        <a href="#vitrine" class="btn">Explorar Modelos</a>
     </div>
 
-    <main class="container" id="produtos">
-        <h2 class="section-title">Mais Vendidas</h2>
-        <div class="grid">
-            <div class="card">
-                <img src="https://unsplash.com" alt="Chuteira Campo">
-                <div>
-                    <h3>Chuteira Campo Nike Pro</h3>
-                    <p class="price">R$ 299,99</p>
-                </div>
-                <a href="#" class="btn">Comprar</a>
-            </div>
-            <div class="card">
-                <img src="https://unsplash.com" alt="Chuteira Society">
-                <div>
-                    <h3>Chuteira Society Adidas X</h3>
-                    <p class="price">R$ 259,99</p>
-                </div>
-                <a href="#" class="btn">Comprar</a>
-            </div>
-            <div class="card">
-                <img src="https://unsplash.com" alt="Chuteira Futsal">
-                <div>
-                    <h3>Chuteira Futsal Umbro Klass</h3>
-                    <p class="price">R$ 189,99</p>
-                </div>
-                <a href="#" class="btn">Comprar</a>
-            </div>
+    <main class="container" id="vitrine">
+        <h2 class="section-title">Nossa Vitrine</h2>
+
+        <!-- Botões para Filtrar Modelos -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCategory('todos')">Todos os Modelos</button>
+            <button class="filter-btn" onclick="filterCategory('campo')">Campo (Trava)</button>
+            <button class="filter-btn" onclick="filterCategory('society')">Society (Sintética)</button>
+            <button class="filter-btn" onclick="filterCategory('futsal')">Futsal (Salão)</button>
         </div>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 Artilheiro's Boot. Todos os direitos reservados.</p>
-    </footer>
+        <div class="grid">
+            <!-- Modelo 1 - Campo -->
+            <div class="card" data-category="campo">
+                <span class="tag">Campo</span>
+                <div class="img-container">
+                    <img src="https://unsplash.com" alt="Chuteira Campo Speed">
+                </div>
+                <div>
+                    <h3>Chuteira Nike Speed Pro</h3>
+                    <p class="price">R$ 389,90</p>
+                </div>
+                <button class="btn">Comprar</button>
+            </div>
 
-</body>
-</html>
+            <!-- Modelo 2 - Society -->
+            <div class="card" data-category="society">
+                <span class="tag">Society</span>
+                <div class="img-container">
+                    <img src="https://unsplash.com" alt="Chuteira Society Control">
+                </div>
+                <div>
+                    <h3>Chuteira Adidas Control</h3>
+                    <p class="price">R$ 349,90</p>
+                </div>
+                <button class="btn">Comprar</button>
+            </div>
+
+            <!-- Modelo 3 - Futsal -->
+            <div class="card" data-category="futsal">
+                <span class="tag">Futsal</span>
+                <div class="img-container">
+                    <img src="https://unsplash.com" alt="Chuteira Futsal Classic">
+                </div>
+                <div>
+                    <h3>Chuteira Umbro Street</h3>
+                    <p class="price">R$ 229,90</p>
+                </div>
+                <button class="btn">Comprar</button>
+            </div>
+
+            <!-- Modelo 4 - Campo -->
+            <div class="card" data-category="campo">
+                <span class="tag">Campo</span>
+                <div class="img-container">
+                    <!-- Modelo de chuteira preta esportiva -->
+                    <img src="https://unsplash.com" alt="Chuteira Puma Venom">
+                </div>
+                <div>
+                    <h3>Chuteira Puma Venom Black</h3>
+                    <p class="price">R$ 419,90</p>
+                </div>
+                <button class="btn">Comprar</button>
+            </div>
+
+            <!-- Modelo 5 - Society -->
+            <div class="card" data-category="society">
+
+                
